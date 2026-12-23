@@ -21,12 +21,24 @@ const assert=require('node:assert/strict');
  await ctx.setOffline(true);await page.reload();await page.locator('.tile').first().waitFor();assert(await page.locator('#offline').isVisible());await page.locator('.tile').first().click();await page.waitForFunction(()=>document.querySelector('#photo-full').naturalWidth>0);await page.keyboard.press('Escape');await ctx.setOffline(false);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
  mobile.on('pageerror',e=>errors.push(e.message));await mobile.goto(base);await mobile.locator('.tile').first().waitFor();await mobile.screenshot({path:'/tmp/samara-mobile.png',fullPage:true});
- // Regression: HTML image heights must not stretch on narrow screens.
- await mobile.locator('#taller').scrollIntoViewIfNeeded();
- assert(await mobile.evaluate(()=>Array.from(document.querySelectorAll('.work-grid img')).every(img=>{const box=img.getBoundingClientRect();return box.width>=280&&box.height<=431&&getComputedStyle(img).objectFit==='contain'})),'Workshop photos fit in one mobile column');
- await mobile.locator('#historia').scrollIntoViewIfNeeded();
- assert(await mobile.evaluate(()=>Array.from(document.querySelectorAll('.timeline img')).every(img=>{const box=img.getBoundingClientRect();return Math.abs(box.height/box.width-4/3)<.03&&getComputedStyle(img).objectFit==='contain'})),'Timeline images retain their frame and never crop');
- assert(await mobile.evaluate(()=>{const img=document.querySelector('.history-intro img');const box=img.getBoundingClientRect();return Math.abs(box.height/box.width-970/1536)<.03}),'Family photo retains its original ratio');
+ // Regression: actual image boxes must keep their natural ratios, at every mobile width.
+ for(const width of [320,390,430]){
+  await mobile.setViewportSize({width,height:844});
+  const selectors=['.work-grid img','.timeline img','.history-intro img'];
+  for(const selector of selectors){
+   const photos=mobile.locator(selector);
+   for(const photo of await photos.all()){
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate(img=>img.decode());
+    const geometry=await photo.evaluate(img=>({ratio:img.naturalWidth/img.naturalHeight,box:img.getBoundingClientRect().width/img.getBoundingClientRect().height,fit:getComputedStyle(img).objectFit,height:img.height,width:img.width,parent:img.parentElement.clientWidth}));
+    assert(Math.abs(geometry.ratio/geometry.box-1)<.015,JSON.stringify(geometry));
+    assert(geometry.width<=geometry.parent+.5);
+    assert.equal(geometry.fit,'contain');
+    if(selector!=='.history-intro img')assert(geometry.height<=421);
+   }
+  }
+  assert(await mobile.evaluate(()=>['.work-grid','.timeline'].every(selector=>getComputedStyle(document.querySelector(selector)).gridTemplateColumns.split(' ').length===1)));
+ }
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await mobile.locator('#menu-button').click();assert(await mobile.locator('#nav').isVisible());await mobile.locator('#nav a').first().click();assert.equal(await mobile.locator('#menu-button').getAttribute('aria-expanded'),'false');assert.equal(errors.length,0,errors.join('; '));
  console.log('PASS: desktop/mobile, catalogue, filters, search, images, multiple views, Spanish/English, WhatsApp URL, privacy dialog, service worker precache, offline reload and image, mobile menu; no JS runtime errors.');
  await browser.close();

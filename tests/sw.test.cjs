@@ -1,10 +1,10 @@
 const vm=require('node:vm');const fs=require('node:fs');const assert=require('node:assert/strict');
 const handlers={},calls=[],scope='https://example.test/demo/';let deleted=[],claimed=false,skipped=false;
-const cache={addAll:async files=>{calls.push(...files)},match:async()=>({cached:true})};
+const cache={addAll:async files=>{calls.push(...files.map(file=>file.url));assert(files.every(file=>file.cache==='reload'))},match:async()=>({cached:true})};
 const self={registration:{scope},location:{origin:'https://example.test'},clients:{claim:async()=>{claimed=true}},skipWaiting:()=>{skipped=true},addEventListener:(name,fn)=>handlers[name]=fn};
-const caches={open:async()=>cache,keys:async()=>['unrelated','samara-catalogue:'+scope+':v0','samara-catalogue:'+scope+':v1.0.1'],delete:async key=>deleted.push(key)};
-vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8'),{self,caches,URL,Set,fetch:()=>{throw Error('Network not expected')}});
-(async()=>{let p;handlers.install({waitUntil:x=>p=x});await p;assert(calls.includes('./index.html')&&calls.includes('./data/catalogo.json'));assert(calls.length>50);assert(!skipped);
+const caches={open:async()=>cache,keys:async()=>['unrelated','samara-catalogue:'+scope+':v0','samara-catalogue:'+scope+':v1.0.2'],delete:async key=>deleted.push(key)};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8'),{self,caches,URL,Set,Request,fetch:()=>{throw Error('Network not expected')}});
+(async()=>{let p;handlers.install({waitUntil:x=>p=x});await p;assert(calls.includes(scope+'index.html')&&calls.includes(scope+'data/catalogo.json')&&calls.includes(scope+'styles.css?v=1.0.2'));assert(calls.length>50);assert(!skipped);
 handlers.message({data:{type:'other'}});assert(!skipped);handlers.message({data:{type:'SAMARA_ACTIVATE'}});assert(skipped);
 handlers.activate({waitUntil:x=>p=x});await p;assert.deepEqual(deleted,['samara-catalogue:'+scope+':v0']);assert(claimed);
 let ignored=true;handlers.fetch({request:{method:'GET',url:'https://wa.me/34677608605',mode:'navigate'},respondWith:()=>ignored=false});assert(ignored);

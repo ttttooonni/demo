@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json,re,sys
 root=Path(__file__).resolve().parents[1]
 def check(p):
+ p=p.split('?',1)[0]
  assert not p.startswith('/') and '..' not in p.split('/'),p
  assert (root/p).exists(),p
 class Page(HTMLParser):

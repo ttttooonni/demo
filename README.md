@@ -1,4 +1,4 @@
-# Samara Antigüedades · PWA V1.0.1
+# Samara Antigüedades · PWA V1.0.2
 
 Escaparate complementario a https://www.lamparasamara.es/ — no modifica la web original ni su dominio. Diseño y desarrollo: Antonio Guardia (antonio_guardia@hotmail.com). Tecnología e IA, al servicio del trabajo real.
 
@@ -29,3 +29,6 @@ Comprobaciones realizadas en V1: comprobación estática, decodificación de im�
 
 ### V1.0.1 — Galerías responsive
 Corrección de alturas intrínsecas en el taller y la historia familiar; encuadre sin recortes y una columna de taller en móviles. Se conserva cada fotografía original. Nueva caché del service worker.
+
+### V1.0.2 — Fotografías con proporción original
+Se eliminan los marcos de relación fija de taller e historia. Cada imagen usa sus dimensiones naturales, con un límite de altura y una tarjeta por fila en pantalla estrecha; no hay recortes ni rellenos dentro de las fotos. CSS versionado para distinguir el recurso actualizado de la caché anterior. Se mantiene la aprobación explícita para actualizar la PWA.
