@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181510">
+<meta name="description" content="Samara Antigüedades. Restauración artesanal de lámparas históricas en Riofrío, Loja, Granada. Catálogo de trabajos y proyectos singulares.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Samara Antigüedades · Restauramos lámparas históricas</title>
+<link rel="icon" href="./assets/icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Saltar al contenido</a>
+<header class="header">
+ <div class="nav-wrap">
+  <a class="brand" href="#inicio" aria-label="Samara Antigüedades"><img src="assets/icons/logo.png" width="172" height="76" alt="Samara Antigüedades"></a>
+  <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="nav" data-i="menu">Menú</button>
+  <nav id="nav" aria-label="Navegación principal"><a href="#catalogo" data-i="navCatalog">Catálogo</a><a href="#proyectos" data-i="navProjects">Proyectos</a><a href="#historia" data-i="navHistory">Nuestra historia</a><a href="#videos" data-i="navVideos">Vídeos</a><a href="#contacto" data-i="navContact">Dónde estamos</a></nav>
+  <div class="nav-actions"><button class="language" id="language" aria-label="Switch to English">EN</button><a class="official" href="https://www.lamparasamara.es/" target="_blank" rel="noopener noreferrer" data-i="official">Web oficial ↗</a></div>
+ </div>
+</header>
+<div id="offline" class="notice offline" role="status" hidden data-i="offline">Sin conexión · Consulta el catálogo descargado.</div>
+<div id="update" class="notice update" role="status" hidden><span data-i="newVersion">Hay una nueva versión disponible.</span><button id="apply-update" data-i="update">Actualizar</button><button id="dismiss-update" data-i="later">Más tarde</button></div>
+<main id="main">
+<section class="hero" id="inicio">
+  <div class="hero-copy"><p class="eyebrow" data-i="heroKicker">Riofrío · Loja · Granada</p><h1 data-i="heroTitle">Restauramos lámparas históricas.</h1><p class="lead" data-i="heroText">Conservamos la belleza de cada pieza, desde el cristal más delicado hasta las grandes lámparas de araña. Un oficio familiar que sigue iluminando historias.</p><div class="hero-actions"><a class="button gold" href="#catalogo" data-i="browse">Explorar catálogo</a><a class="button outline booking" href="#contacto" data-i="quote">Solicitar presupuesto</a></div><div class="hero-links"><a class="text-link" href="https://www.lamparasamara.es/" target="_blank" rel="noopener noreferrer" data-i="visit">Visitar la web oficial ↗</a><button id="install-hero" class="plain" data-i="install">Instalar aplicación</button></div></div>
+  <div class="hero-image"><img src="assets/photos/taller-luz-portada.webp" width="1536" height="1152" alt="Artesano de espaldas en el taller de Samara, entre lámparas iluminadas" fetchpriority="high"><span class="hero-caption" data-i="heroCaption">El taller de Samara · Fotografía real</span></div>
+</section>
+<section class="service-strip" aria-label="Servicios">
+ <div><span class="service-mark">✧</span><span data-i="s1">Restauración de lámparas</span></div><div><span class="service-mark">◇</span><span data-i="s2">Muebles y tapizados</span></div><div><span class="service-mark">✦</span><span data-i="s3">Antigüedades</span></div><div><span class="service-mark">◈</span><span data-i="s4">Repuestos y recambios</span></div>
+</section>
+<section class="section catalog" id="catalogo">
+ <div class="section-head"><div><p class="eyebrow" data-i="portfolio">Una selección de nuestro trabajo</p><h2 data-i="catalogTitle">La belleza que perdura.</h2></div><p data-i="catalogIntro">Piezas, lámparas y detalles del oficio. Fotografías del archivo de Samara: una galería de referencia, no un inventario de venta.</p></div>
+ <div class="catalog-controls"><div class="filters" id="filters" role="group" aria-label="Categorías"></div><label class="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar lámparas, cristal…" aria-label="Buscar en el catálogo"></label></div>
+ <p id="results" class="results" role="status"></p><div id="gallery" class="gallery"></div><p id="empty" hidden data-i="empty">No se han encontrado trabajos. Prueba otra búsqueda.</p>
+ <button id="more" class="button dark more" hidden data-i="more">Ver más trabajos</button>
+</section>
+<section class="projects section" id="proyectos">
+ <div class="project-image"><img src="assets/photos/gran-formato-montaje.webp" alt="Instalación de una gran lámpara de cristal" loading="lazy" width="1536" height="1152"></div>
+ <div class="project-copy"><p class="eyebrow" data-i="special">Trabajos de envergadura</p><h2 data-i="projectTitle">Proyectos singulares.</h2><p data-i="projectText">Un espacio pensado para profesionales del interiorismo, anticuarios y responsables de edificios singulares. Descubre nuestra experiencia con lámparas de gran formato y consulta las posibilidades de tu proyecto.</p><button class="button gold project-filter" data-i="seeProjects">Ver proyectos</button><a class="text-link booking" href="#contacto" data-i="talk">Hablemos de tu proyecto ↗</a></div>
+</section>
+<section class="section workshop" id="taller">
+ <div class="section-head"><div><p class="eyebrow" data-i="craft">El oficio</p><h2 data-i="workTitle">Dentro del taller.</h2></div><p data-i="workText">Cada intervención exige paciencia, precisión y respeto por la pieza. Cristal, metal, componentes y trabajo manual.</p></div>
+ <div class="work-grid"><figure><img src="assets/photos/mesa-restauracion.webp" loading="lazy" alt="Mesa con piezas desmontadas" width="1152" height="1536"><figcaption data-i="work1">Preparación de las piezas</figcaption></figure><figure><img src="assets/photos/rafa-en-taller.webp" loading="lazy" alt="Trabajo artesanal sobre una lámpara" width="1152" height="1536"><figcaption data-i="work2">Ajuste y montaje</figcaption></figure><figure><img src="assets/photos/exposicion-taller.webp" loading="lazy" alt="Lámparas iluminadas en el taller" width="1536" height="1152"><figcaption data-i="work3">La luz recuperada</figcaption></figure></div>
+</section>
+<section class="section history" id="historia">
+ <div class="history-intro"><div><p class="eyebrow" data-i="family">Una historia familiar</p><h2 data-i="historyTitle">Una vida entre lámparas.</h2><p data-i="historyText">Rafa creció entre las herramientas, los cristales y el trabajo de su familia. Hoy representa la continuidad del oficio de Samara, con la experiencia de Tato y Mari como parte de su historia.</p></div><img src="assets/photos/familia-taller.webp" alt="Rafa, Tato y Mari juntos" width="1536" height="970" loading="lazy"></div>
+ <div class="timeline"><figure><img src="assets/photos/rafa-infancia.webp" loading="lazy" alt="Rafa de niño junto a una lámpara" width="1152" height="1536"><figcaption><span>01</span><strong data-i="stage1">La infancia</strong></figcaption></figure><figure><img src="assets/photos/aprendizaje-cristal.webp" loading="lazy" alt="Aprendizaje con el cristal en el taller" width="1152" height="1536"><figcaption><span>02</span><strong data-i="stage2">El aprendizaje</strong></figcaption></figure><figure><img src="assets/photos/rafa-aprendizaje.webp" loading="lazy" alt="Rafa joven manipulando una pieza" width="1152" height="1536"><figcaption><span>03</span><strong data-i="stage3">Creciendo en el oficio</strong></figcaption></figure><figure><img src="assets/photos/rafa-ajuste-cristal.webp" loading="lazy" alt="Rafa de espaldas con el chaleco de Samara" width="864" height="1536"><figcaption><span>04</span><strong data-i="stage4">Una nueva generación</strong></figcaption></figure></div>
+</section>
+<section class="section videos" id="videos"><div class="section-head"><div><p class="eyebrow" data-i="multimedia">Multimedia</p><h2 data-i="videosTitle">Samara en movimiento.</h2></div><p data-i="videosText">Una ventana a nuestro taller y nuestras campañas.</p></div>
+ <div id="video-list" class="video-list"></div><p id="video-empty" data-i="videoSoon">Próximamente: vídeos del oficio, restauraciones y felicitación navideña.</p>
+</section>
+<section class="section contact" id="contacto"><div><p class="eyebrow" data-i="place">Riofrío, Andalucía</p><h2 data-i="contactTitle">Hablemos de tu lámpara.</h2><p data-i="contactText">Cuéntanos qué pieza quieres recuperar. Puedes adjuntar fotografías al abrir WhatsApp.</p><a id="whatsapp" class="button gold" href="https://wa.me/34677608605" target="_blank" rel="noopener noreferrer" data-i="wa">Consultar por WhatsApp</a><a class="text-link" href="https://www.lamparasamara.es/" target="_blank" rel="noopener noreferrer" data-i="visit">Visitar la web oficial ↗</a></div><div class="location"><span class="eyebrow" data-i="where">Dónde estamos</span><h3>Samara Antigüedades</h3><address>Cuesta Ayozares, s/n<br>18313 Riofrío, Loja (Granada)<br>España</address><a id="directions" class="button outline" href="https://www.google.com/maps/search/?api=1&query=Samara+Antig%C3%BCedades+Riofr%C3%ADo+Loja+Granada" target="_blank" rel="noopener noreferrer" data-i="directions">Cómo llegar · Google Maps ↗</a></div></section>
+</main>
+<footer><div class="footer-content"><img src="assets/icons/logo.png" width="155" height="70" alt="Samara Antigüedades"><div class="footer-actions"><button id="install" class="button outline" data-i="install">Instalar aplicación</button><button id="help" class="plain" data-i="help">Ayuda y privacidad</button></div></div><div class="footer-bottom"><span>© Samara Antigüedades · <span id="version">V1.0.0</span></span><span><span data-i="author">Diseño y desarrollo PWA:</span> Antonio Guardia · <a href="mailto:antonio_guardia@hotmail.com">antonio_guardia@hotmail.com</a><br><span data-i="tagline">Tecnología e IA, al servicio del trabajo real.</span></span></div></footer>
+<a id="float-wa" class="float-wa" href="https://wa.me/34677608605" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span aria-hidden="true">✆</span><span>WhatsApp</span></a>
+<dialog id="photo-dialog" class="photo-dialog"><div class="dialog-top"><h2 id="photo-title"></h2><button id="close-photo" class="close" aria-label="Cerrar / Close">×</button></div><div class="photo-view"><button id="prev" class="arrow" aria-label="Anterior / Previous">‹</button><img id="photo-full" alt=""><button id="next" class="arrow" aria-label="Siguiente / Next">›</button></div><p id="photo-count"></p><p id="photo-description"></p><a id="photo-wa" class="button gold" target="_blank" rel="noopener noreferrer" data-i="askPiece">Consultar sobre esta pieza</a></dialog>
+<dialog id="help-dialog" class="help-dialog"><div class="dialog-top"><h2 data-i="helpTitle">Tu catálogo, siempre a mano.</h2><button id="close-help" class="close" aria-label="Cerrar / Close">×</button></div><div id="help-content"></div><button id="install-dialog" class="button gold" data-i="install">Instalar aplicación</button><p id="install-status" role="status"></p></dialog>
+<noscript><p>Activa JavaScript para consultar el catálogo interactivo. <a href="https://www.lamparasamara.es/">Web oficial</a>.</p></noscript>
+</body></html>

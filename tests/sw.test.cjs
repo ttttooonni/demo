@@ -1,0 +1,14 @@
+const vm=require('node:vm');const fs=require('node:fs');const assert=require('node:assert/strict');
+const handlers={},calls=[],scope='https://example.test/demo/';let deleted=[],claimed=false,skipped=false;
+const cache={addAll:async files=>{calls.push(...files)},match:async()=>({cached:true})};
+const self={registration:{scope},location:{origin:'https://example.test'},clients:{claim:async()=>{claimed=true}},skipWaiting:()=>{skipped=true},addEventListener:(name,fn)=>handlers[name]=fn};
+const caches={open:async()=>cache,keys:async()=>['unrelated','samara-catalogue:'+scope+':v0','samara-catalogue:'+scope+':v1.0.0'],delete:async key=>deleted.push(key)};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8'),{self,caches,URL,Set,fetch:()=>{throw Error('Network not expected')}});
+(async()=>{let p;handlers.install({waitUntil:x=>p=x});await p;assert(calls.includes('./index.html')&&calls.includes('./data/catalogo.json'));assert(calls.length>50);assert(!skipped);
+handlers.message({data:{type:'other'}});assert(!skipped);handlers.message({data:{type:'SAMARA_ACTIVATE'}});assert(skipped);
+handlers.activate({waitUntil:x=>p=x});await p;assert.deepEqual(deleted,['samara-catalogue:'+scope+':v0']);assert(claimed);
+let ignored=true;handlers.fetch({request:{method:'GET',url:'https://wa.me/34677608605',mode:'navigate'},respondWith:()=>ignored=false});assert(ignored);
+handlers.fetch({request:{method:'GET',url:scope,mode:'navigate'},respondWith:x=>p=x});assert((await p).cached);
+handlers.fetch({request:{method:'GET',url:scope+'assets/photos/cristal-cesta.webp',mode:'no-cors'},respondWith:x=>p=x});assert((await p).cached);
+console.log('PASS: simulated service worker install, explicit update, scoped cache cleanup, external requests ignored and cached navigation/images.');
+})().catch(err=>{console.error(err);process.exit(1)});

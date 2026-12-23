@@ -1,0 +1,279 @@
+[
+  {
+    "id": "cristal-en-cascada",
+    "category": "cristal",
+    "title": {
+      "es": "Cristal en cascada",
+      "en": "Tiered crystal chandelier"
+    },
+    "description": {
+      "es": "Numerosos colgantes de cristal y brazos ornamentales.",
+      "en": "Multiple crystal pendants and ornate arms."
+    },
+    "images": [
+      "assets/photos/cristal-en-cascada.webp"
+    ],
+    "thumbnail": "assets/photos/cristal-en-cascada-thumb.webp"
+  },
+  {
+    "id": "arana-bronce-cristal",
+    "category": "metal",
+    "title": {
+      "es": "Araña de bronce y cristal",
+      "en": "Bronze and crystal chandelier"
+    },
+    "description": {
+      "es": "Brazos ornamentados y lágrimas de cristal.",
+      "en": "Decorative arms and crystal drops."
+    },
+    "images": [
+      "assets/photos/arana-bronce-cristal.webp"
+    ],
+    "thumbnail": "assets/photos/arana-bronce-cristal-thumb.webp"
+  },
+  {
+    "id": "gran-arana-salon",
+    "category": "singular",
+    "title": {
+      "es": "Araña de gran formato",
+      "en": "Large chandelier"
+    },
+    "description": {
+      "es": "Pieza de grandes dimensiones en un espacio de interior.",
+      "en": "Large-scale chandelier in an interior setting."
+    },
+    "images": [
+      "assets/photos/gran-arana-salon.webp"
+    ],
+    "thumbnail": "assets/photos/gran-arana-salon-thumb.webp"
+  },
+  {
+    "id": "cristal-cesta",
+    "category": "cristal",
+    "title": {
+      "es": "Cesta de cristal",
+      "en": "Crystal basket chandelier"
+    },
+    "description": {
+      "es": "Estructura circular y múltiples prismas de cristal.",
+      "en": "Circular frame and numerous crystal prisms."
+    },
+    "images": [
+      "assets/photos/cristal-cesta.webp"
+    ],
+    "thumbnail": "assets/photos/cristal-cesta-thumb.webp"
+  },
+  {
+    "id": "arana-pantallas",
+    "category": "cristal",
+    "title": {
+      "es": "Araña con pantallas",
+      "en": "Shaded chandelier"
+    },
+    "description": {
+      "es": "Conjunto de brazos, pantallas y cristales colgantes.",
+      "en": "Arms, shades and hanging crystals."
+    },
+    "images": [
+      "assets/photos/arana-pantallas.webp"
+    ],
+    "thumbnail": "assets/photos/arana-pantallas-thumb.webp"
+  },
+  {
+    "id": "cristal-color",
+    "category": "cristal",
+    "title": {
+      "es": "Cristal de color",
+      "en": "Coloured crystal chandelier"
+    },
+    "description": {
+      "es": "Lámpara de cristal con elementos de diferentes colores.",
+      "en": "Crystal chandelier with coloured elements."
+    },
+    "images": [
+      "assets/photos/cristal-color.webp"
+    ],
+    "thumbnail": "assets/photos/cristal-color-thumb.webp"
+  },
+  {
+    "id": "arana-transparente",
+    "category": "cristal",
+    "title": {
+      "es": "Araña de cristal transparente",
+      "en": "Clear crystal chandelier"
+    },
+    "description": {
+      "es": "Brazos curvos y colgantes de cristal tallado.",
+      "en": "Curved arms and cut-crystal pendants."
+    },
+    "images": [
+      "assets/photos/arana-transparente.webp"
+    ],
+    "thumbnail": "assets/photos/arana-transparente-thumb.webp"
+  },
+  {
+    "id": "estructura-metal",
+    "category": "metal",
+    "title": {
+      "es": "Estructura metálica en taller",
+      "en": "Metal frame in the workshop"
+    },
+    "description": {
+      "es": "Una pieza metálica preparada para trabajo artesanal.",
+      "en": "A metal piece in the workshop."
+    },
+    "images": [
+      "assets/photos/estructura-metal.webp"
+    ],
+    "thumbnail": "assets/photos/estructura-metal-thumb.webp"
+  },
+  {
+    "id": "lampara-cristal-tulipas",
+    "category": "metal",
+    "title": {
+      "es": "Lámpara de tulipas y cristal",
+      "en": "Glass shades and crystal chandelier"
+    },
+    "description": {
+      "es": "Estructura decorativa, tulipas y piezas de cristal.",
+      "en": "Decorative frame, glass shades and crystal details."
+    },
+    "images": [
+      "assets/photos/lampara-cristal-tulipas.webp",
+      "assets/photos/lampara-tulipas-detalle.webp"
+    ],
+    "thumbnail": "assets/photos/lampara-cristal-tulipas-thumb.webp"
+  },
+  {
+    "id": "arana-cesta-dorada",
+    "category": "metal",
+    "title": {
+      "es": "Araña con cesta de luz",
+      "en": "Basket chandelier"
+    },
+    "description": {
+      "es": "Lámpara iluminada con brazos ornamentados y cesta de cristal.",
+      "en": "Illuminated chandelier with ornate arms and crystal basket."
+    },
+    "images": [
+      "assets/photos/arana-cesta-dorada.webp"
+    ],
+    "thumbnail": "assets/photos/arana-cesta-dorada-thumb.webp"
+  },
+  {
+    "id": "arana-taller-vista-1",
+    "category": "taller",
+    "title": {
+      "es": "Una pieza, dos vistas",
+      "en": "One chandelier, two views"
+    },
+    "description": {
+      "es": "Fotografías de la lámpara en el taller con distinta iluminación.",
+      "en": "Workshop photographs under different lighting."
+    },
+    "images": [
+      "assets/photos/arana-taller-vista-1.webp",
+      "assets/photos/arana-taller-vista-2.webp"
+    ],
+    "thumbnail": "assets/photos/arana-taller-vista-1-thumb.webp"
+  },
+  {
+    "id": "cristal-escalonado",
+    "category": "cristal",
+    "title": {
+      "es": "Cristal escalonado",
+      "en": "Tiered crystal lighting"
+    },
+    "description": {
+      "es": "Composición vertical de hileras de cristales.",
+      "en": "Vertical rows of crystals."
+    },
+    "images": [
+      "assets/photos/cristal-escalonado.webp"
+    ],
+    "thumbnail": "assets/photos/cristal-escalonado-thumb.webp"
+  },
+  {
+    "id": "cristal-floral",
+    "category": "cristal",
+    "title": {
+      "es": "Cristal ornamental",
+      "en": "Decorative glass chandelier"
+    },
+    "description": {
+      "es": "Elementos florales y de cristal.",
+      "en": "Floral and glass details."
+    },
+    "images": [
+      "assets/photos/cristal-floral.webp"
+    ],
+    "thumbnail": "assets/photos/cristal-floral-thumb.webp"
+  },
+  {
+    "id": "detalle-bronce",
+    "category": "metal",
+    "title": {
+      "es": "Detalle de metal dorado",
+      "en": "Gilded metal detail"
+    },
+    "description": {
+      "es": "Detalle de los brazos y su ornamentación.",
+      "en": "Detail of the arms and their ornamentation."
+    },
+    "images": [
+      "assets/photos/detalle-bronce.webp"
+    ],
+    "thumbnail": "assets/photos/detalle-bronce-thumb.webp"
+  },
+  {
+    "id": "gran-formato-montaje",
+    "category": "singular",
+    "title": {
+      "es": "Instalación de grandes dimensiones",
+      "en": "Large lighting installation"
+    },
+    "description": {
+      "es": "Trabajo documentado con una lámpara de grandes dimensiones.",
+      "en": "A documented large-scale chandelier project."
+    },
+    "images": [
+      "assets/photos/gran-formato-montaje.webp",
+      "assets/photos/gran-formato-detalle.webp",
+      "assets/photos/restauracion-altura.webp",
+      "assets/photos/montaje-altura.webp"
+    ],
+    "thumbnail": "assets/photos/gran-formato-montaje-thumb.webp"
+  },
+  {
+    "id": "mesa-restauracion",
+    "category": "taller",
+    "title": {
+      "es": "Piezas y herramientas",
+      "en": "Components and tools"
+    },
+    "description": {
+      "es": "Cristales y componentes organizados sobre la mesa del taller.",
+      "en": "Crystal and components arranged on the workshop bench."
+    },
+    "images": [
+      "assets/photos/mesa-restauracion.webp"
+    ],
+    "thumbnail": "assets/photos/mesa-restauracion.webp"
+  },
+  {
+    "id": "rafa-en-taller",
+    "category": "taller",
+    "title": {
+      "es": "El oficio en el taller",
+      "en": "Craftsmanship in the workshop"
+    },
+    "description": {
+      "es": "Trabajo de ajuste y cuidado de los elementos de una lámpara.",
+      "en": "Careful adjustment of chandelier components."
+    },
+    "images": [
+      "assets/photos/rafa-en-taller.webp"
+    ],
+    "thumbnail": "assets/photos/rafa-en-taller.webp"
+  }
+]
